@@ -49,7 +49,7 @@ const appsData: ShowcaseApp[] = [
       'Results at a glance with averages, option counts, and CSV export',
       'Minimal Google permissions: access only to the sheet it creates',
     ],
-    techStack: ['Tailwind CSS', 'Google Sign-In', 'Google Sheets', 'Google Drive API'],
+    techStack: ['Python', 'FastAPI', 'Tailwind CSS', 'Jinja2', 'Google Sign-In', 'Google Sheets', 'Google Drive API'],
     url: 'https://surveykeeper.app.abishekmosesraj.com/',
     privacyUrl: 'https://surveykeeper.app.abishekmosesraj.com/privacy',
     termsUrl: 'https://surveykeeper.app.abishekmosesraj.com/terms',
