@@ -79,6 +79,14 @@ const TechBadge: React.FC<TechBadgeProps> = ({ tech, index }) => {
                 </svg>
             );
         }
+        // SQLite icon (database cylinder)
+        if (name === 'SQLite') {
+            return (
+                <svg viewBox="0 0 24 24" className="tech-icon-svg">
+                    <path fill="currentColor" d="M12 2C7.58 2 4 3.79 4 6v12c0 2.21 3.58 4 8 4s8-1.79 8-4V6c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2zM6 8.6C7.47 9.48 9.61 10 12 10s4.53-.52 6-1.4V12c0 .5-2.13 2-6 2s-6-1.5-6-2V8.6zm0 6c1.47.88 3.61 1.4 6 1.4s4.53-.52 6-1.4V18c0 .5-2.13 2-6 2s-6-1.5-6-2v-3.4z"/>
+                </svg>
+            );
+        }
         // Aiohttp icon (async lightning)
         if (name === 'Aiohttp') {
             return (

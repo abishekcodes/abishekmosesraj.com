@@ -61,7 +61,7 @@ const Hero = () => {
     ],
     // AWS Cloud Architect
     [
-      { icon: Cloud,     text: <>Designed AWS infrastructure on <strong>EC2, S3, Lambda & ECS</strong> for platforms that served 4B+ API requests</> },
+      { icon: Cloud,     text: <>Designed AWS infrastructure on <strong>EC2, S3, Lambda & ECS</strong> for high availability, with zero-downtime canary deployments</> },
       { icon: TrendingUp,text: <>Led a cut in AWS spend of <strong>50% (from $18K to $9K/month)</strong> through cost optimization</> },
       { icon: Settings,  text: <>Implemented <strong>Docker and AWS ECS</strong> containerization, speeding up deployments</> },
     ],
@@ -226,7 +226,7 @@ const Hero = () => {
               className="btn-secondary-new"
               onClick={() => setContactModalOpen(true)}
             >
-              <span>Let's Work Together</span>
+              <span>Let's Connect</span>
               <ArrowRight size={18} />
             </button>
           </div>
@@ -283,8 +283,8 @@ const Hero = () => {
         }}
         headerContent={
           <div className="contact-modal-header">
-            <h3>Let's Work Together</h3>
-            <p>How would you like to get in touch?</p>
+            <h3>Let's Connect</h3>
+            <p>Happy to share advice or collaborate with fellow devs. How would you like to get in touch?</p>
           </div>
         }
       >

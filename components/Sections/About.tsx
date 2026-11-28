@@ -60,7 +60,7 @@ const About: React.FC = () => {
                 I grew from writing production Python code to leading a team of five engineers,
                 contributing to platforms that handled 4 billion API requests. I also worked
                 extensively on AWS infrastructure. I learned the most from debugging 3 AM production issues
-                and contributing to a billing system that processes real money.
+                and contributing to a usage-based billing system with Stripe and Razorpay payments.
               </p>
             </div>
 

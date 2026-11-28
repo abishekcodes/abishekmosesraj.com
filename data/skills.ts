@@ -25,8 +25,8 @@ const skillsData: Skill[] = [
     brandIcon: 'python',
     title: 'Python Development',
     description: 'I build high-performance REST and GraphQL APIs with Flask, Aiohttp, and Ariadne. The CricketAPI systems I contributed to handle 50,000 requests an hour at average load.',
-    metric: '4B+',
-    metricLabel: 'API requests on platforms I contributed to'
+    metric: '50K',
+    metricLabel: 'requests per hour at average load'
   },
   {
     id: 4,

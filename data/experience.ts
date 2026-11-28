@@ -73,9 +73,10 @@ const experienceData: Experience[] = [
     ],
     techStack: [
       { name: 'Java', icon: 'java' },
-      { name: 'SQLAlchemy', icon: 'sqlalchemy' },
       { name: 'JavaScript', icon: 'javascript', custom: true },
-      { name: 'Python', icon: 'python' }
+      { name: 'Python', icon: 'python' },
+      { name: 'Flask', icon: 'flask' },
+      { name: 'SQLite', icon: 'sqlite', custom: true }
     ]
   }
 ];

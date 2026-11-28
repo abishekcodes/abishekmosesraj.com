@@ -101,7 +101,7 @@ const projectsData: Project[] = [
     title: 'Internal Framework Enhancements',
     description: 'Enhanced internal application framework with search integration and serverless orchestration.',
     techStack: ['AWS CDK', 'Elasticsearch', 'Python', 'Fargate', 'CodeArtifact'],
-    role: 'Developer Advocate',
+    role: 'Tech Lead (Internal Developer Advocate)',
     status: 'production',
     company: 'Roanuz',
     problem: 'Internal framework lacked built-in search and message queue processing, requiring teams to implement these patterns from scratch.',
