@@ -80,8 +80,6 @@
     border: 1px solid rgba(var(--ink-rgb), 0.06);
     border-radius: 20px;
     text-decoration: none;
-    opacity: 0;
-    transform: translateY(30px);
     transition: opacity 0.5s ease,
                 transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1),
                 background 0.3s ease,
@@ -89,9 +87,11 @@
                 box-shadow 0.3s ease;
 }
 
-.app-preview-card-visible {
-    opacity: 1;
-    transform: translateY(0);
+/* Hidden until revealed, only while JS is running (html.js-reveal is set by
+   the pre-paint script), so pre-rendered content shows without JS */
+html.js-reveal .app-preview-card:not(.app-preview-card-visible) {
+    opacity: 0;
+    transform: translateY(30px);
 }
 
 .app-preview-card:hover {
@@ -137,9 +137,9 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    background: #00FFD1;
-    color: #0a0a0a;
-    box-shadow: 0 2px 8px rgba(0, 255, 209, 0.35);
+    background: var(--live-bg);
+    color: var(--live-text);
+    border: 1px solid var(--live-border);
 }
 
 .app-preview-name {
@@ -285,14 +285,7 @@
     }
 }
 
-/* Light theme: soft green LIVE pill instead of neon mint, lighter logo shadow */
-:root[data-theme="light"] .app-preview-status {
-    background: #DCFCE7;
-    color: #166534;
-    border: 1px solid #BBF7D0;
-    box-shadow: none;
-}
-
+/* Light theme: lighter logo shadow (the LIVE pill colours are --live-* tokens) */
 :root[data-theme="light"] .app-preview-logo {
     box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
 }

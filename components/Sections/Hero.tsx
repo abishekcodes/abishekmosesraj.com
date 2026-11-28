@@ -47,21 +47,12 @@ const Hero = () => {
   const [contactModalOpen, setContactModalOpen] = useState(false);
 
   const roles = [
-    { title: "Tech Lead", category: "leadership", article: "a" },
     { title: "GenAI Engineer", category: "development", article: "a" },
     { title: "AWS Cloud Architect", category: "cloud", article: "an" },
-    { title: "Python Developer", category: "development", article: "a" },
-    { title: "DevOps Engineer", category: "development", article: "a" },
-    { title: "Mentor", category: "leadership", article: "a" }
+    { title: "Python Developer", category: "development", article: "a" }
   ];
 
   const roleDescriptions: DescriptionLine[][] = [
-    // Tech Lead
-    [
-      { icon: Users,     text: <>Led a <strong>5-engineer team</strong> at Roanuz, contributing to systems that served 4B+ API requests</> },
-      { icon: Rocket,    text: <>Shipped <strong>zero-downtime deployments</strong> and billing systems handling real money at scale</> },
-      { icon: TrendingUp,text: <>Drove engineering culture through <strong>code reviews, mentoring</strong> and cross-functional ownership</> },
-    ],
     // GenAI Engineer
     [
       { icon: Bot,       text: <>Core team member on a <strong>GenAI banking assistant</strong> serving 1.2M customers</> },
@@ -70,27 +61,15 @@ const Hero = () => {
     ],
     // AWS Cloud Architect
     [
-      { icon: Cloud,     text: <>Designed scalable infra on <strong>EC2, S3, Lambda & ECS</strong> for high-traffic production systems</> },
-      { icon: TrendingUp,text: <>Cut AWS spend by <strong>50% (from $18K to $9K/month)</strong> through architectural optimisation</> },
-      { icon: Settings,  text: <>Implemented <strong>canary deployments</strong> and infrastructure automation across environments</> },
+      { icon: Cloud,     text: <>Designed AWS infrastructure on <strong>EC2, S3, Lambda & ECS</strong> for platforms that served 4B+ API requests</> },
+      { icon: TrendingUp,text: <>Led a cut in AWS spend of <strong>50% (from $18K to $9K/month)</strong> through cost optimization</> },
+      { icon: Settings,  text: <>Implemented <strong>Docker and AWS ECS</strong> containerization, speeding up deployments</> },
     ],
     // Python Developer
     [
-      { icon: Code,      text: <>Contributed to <strong>REST & GraphQL APIs</strong> with Flask, Aiohttp & Ariadne handling 50K req/hour</> },
-      { icon: Database,  text: <>Engineered pipelines on <strong>Cassandra, DynamoDB & Redshift</strong> storing 13 years of cricket data</> },
-      { icon: Cpu,       text: <>Contributed to <strong>high-performance Python services</strong> behind CricketAPI's 4B+ lifetime requests</> },
-    ],
-    // DevOps Engineer
-    [
-      { icon: GitBranch, text: <>Automated CI/CD with <strong>zero-downtime canary deployments</strong> on AWS ECS</> },
-      { icon: Settings,  text: <>Managed production infra across <strong>EC2, ECS, Lambda & S3</strong> for multi-tenant services</> },
-      { icon: Rocket,    text: <>Kept production APIs <strong>running reliably</strong> while processing billions of requests since 2019</> },
-    ],
-    // Mentor
-    [
-      { icon: Users,     text: <>Grew a <strong>5-engineer team</strong> from juniors to independent contributors at Roanuz</> },
-      { icon: Code,      text: <>Established <strong>code review culture</strong> and engineering best practices across the team</> },
-      { icon: TrendingUp,text: <>Guided engineers from <strong>concept to production</strong> on systems used by millions</> },
+      { icon: Code,      text: <>Contributed to <strong>REST & GraphQL APIs</strong> with Flask, Aiohttp & Ariadne handling 50K req/hour at average load</> },
+      { icon: Database,  text: <>Contributed to data pipelines on <strong>Cassandra, DynamoDB & Redshift</strong> behind 13 years of cricket data</> },
+      { icon: Users,     text: <>Led a <strong>team of 5</strong> that built a real-time collaborative sports editor</> },
     ],
   ];
 
@@ -139,6 +118,13 @@ const Hero = () => {
   ];
 
   useEffect(() => {
+    // Readers who asked for less motion get the first role and its bullets,
+    // held still, instead of copy that changes every five seconds
+    if (typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
     const interval = setInterval(() => {
       setIsTyping(false);
       setDescVisible(false);
@@ -191,6 +177,10 @@ const Hero = () => {
             <span className="last-name">Moses Raj</span>
           </h1>
 
+          <p className="hero-tagline">
+            Senior Python &amp; GenAI engineer, building a production banking assistant at Thoughtworks.
+          </p>
+
           <div className="hero-role-container">
             <span className="role-prefix">I'm {roles[currentRole].article} </span>
             <span className={`hero-role ${isTyping ? 'typing' : 'deleting'} role-${roles[currentRole].category}`}>
@@ -199,16 +189,27 @@ const Hero = () => {
             <span className={`cursor cursor-${roles[currentRole].category}`}>|</span>
           </div>
 
+          {/* Every role's bullets share one grid cell, so the block is always
+              as tall as the longest set at the current width and the buttons
+              below never jump; only the current set is visible. */}
           <div className={`hero-description-new ${descVisible ? 'desc-visible' : 'desc-hidden'}`}>
-            {roleDescriptions[currentRole].map((line, i) => {
-              const Icon = line.icon;
-              return (
-                <p key={i} className="description-line">
-                  <Icon size={18} className="inline-icon" />
-                  <span className="description-text">{line.text}</span>
-                </p>
-              );
-            })}
+            {roleDescriptions.map((lines, roleIndex) => (
+              <div
+                key={roles[roleIndex].title}
+                className={`description-set${roleIndex === currentRole ? ' is-current' : ''}`}
+                aria-hidden={roleIndex !== currentRole}
+              >
+                {lines.map((line, i) => {
+                  const Icon = line.icon;
+                  return (
+                    <p key={i} className="description-line">
+                      <Icon size={18} className="inline-icon" />
+                      <span className="description-text">{line.text}</span>
+                    </p>
+                  );
+                })}
+              </div>
+            ))}
           </div>
 
           <div className="cta-buttons-new">
@@ -239,7 +240,7 @@ const Hero = () => {
             </div>
             <div className="stat-card">
               <div className="stat-number">4B+</div>
-              <div className="stat-label">API Requests Served</div>
+              <div className="stat-label">Requests on Platforms I Worked On</div>
             </div>
           </div>
 

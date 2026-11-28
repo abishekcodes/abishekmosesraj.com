@@ -20,13 +20,14 @@
   }
 
   /* Button Variants */
+  /* --btn-primary-bg (#2563EB) keeps white text at 5.17:1; hover #1D4ED8 is 6.70:1 */
   .btn-primary {
-    background: var(--color-blue);
+    background: var(--btn-primary-bg);
     color: white;
   }
 
   .btn-primary:hover {
-    background: var(--color-blue-light);
+    background: var(--btn-primary-bg-hover);
     box-shadow: 0 10px 25px var(--glow-blue);
   }
 

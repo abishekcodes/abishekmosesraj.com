@@ -162,8 +162,7 @@
     border: 1px solid rgba(59, 130, 246, 0.14);
     transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
     position: relative;
-    opacity: 0;
-    transform: translateY(30px);
+    transform: rotate(var(--tilt));
     display: flex;
     flex-direction: column;
     cursor: pointer;
@@ -207,8 +206,14 @@
 }
 
 .poem-card-visible {
-    opacity: 1;
     transform: translateY(0) rotate(var(--tilt));
+}
+
+/* Hidden until revealed, only while JS is running (html.js-reveal is set by
+   the pre-paint script), so pre-rendered content shows without JS */
+html.js-reveal .poem-card:not(.poem-card-visible) {
+    opacity: 0;
+    transform: translateY(30px);
 }
 
 .poem-card::before {
@@ -993,7 +998,7 @@
     align-items: center;
     justify-content: center;
     padding: 0.6rem 1.25rem;
-    background: var(--color-blue);
+    background: var(--btn-primary-bg);
     color: white;
     text-decoration: none;
     border-radius: 50px;
@@ -1006,7 +1011,7 @@
 }
 
 .poem-modal-footer-cta-btn:hover {
-    background: var(--color-blue-light);
+    background: var(--btn-primary-bg-hover);
     transform: translateY(-2px);
     box-shadow: 0 6px 20px var(--glow-blue);
 }

@@ -87,7 +87,7 @@ const Projects = () => {
                     <p className="projects-eyebrow">Portfolio</p>
                     <h2 className="projects-title">Featured Projects</h2>
                     <p className="projects-subtitle">
-                        Solutions I've contributed to that made a real impact
+                        Projects I've worked on
                     </p>
                 </div>
                 <div className="projects-grid">

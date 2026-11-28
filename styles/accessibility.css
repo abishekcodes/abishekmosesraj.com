@@ -1,13 +1,7 @@
-.btn:focus,
-.nav-link:focus,
-.btn-primary-new:focus,
-.btn-secondary-new:focus {
-  outline: 2px solid var(--primary-color);
-  outline-offset: 2px;
-}
-
 /* Visible keyboard focus for every interactive element, without showing a
-   ring on mouse clicks */
+   ring on mouse clicks. This is the only focus ring; per-component :focus
+   outlines were removed because they also showed on click. Outlines follow
+   the element's own border-radius, so pills and cards get a rounded ring. */
 a:focus-visible,
 button:focus-visible,
 [role="button"]:focus-visible,
@@ -19,6 +13,15 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 
+/* Elements with no radius of their own (plain text links, unstyled
+   controls) get softly rounded ring corners. Only classless elements, so no
+   component's own shape changes on focus. */
+a:not([class]):focus-visible,
+button:not([class]):focus-visible,
+[tabindex]:not([class]):not([tabindex="-1"]):focus-visible {
+  border-radius: 4px;
+}
+
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
 
@@ -28,13 +31,6 @@ textarea:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .hero-title,
-  .hero-subtitle,
-  .hero-description,
-  .cta-buttons {
-    animation: none;
   }
 
   .skill-card,
@@ -49,6 +45,10 @@ textarea:focus-visible {
   }
 
   .wave {
+    animation: none;
+  }
+
+  .bg-animation {
     animation: none;
   }
 
@@ -82,20 +82,12 @@ textarea:focus-visible {
     opacity: 1;
   }
 
-  .timeline-content {
-    transition: none;
-  }
-
-  .timeline-content:hover {
-    transform: none;
-  }
-
 }
 
 /* High Contrast Mode Support */
 @media (prefers-contrast: high) {
   .hero-enhanced {
-    background: #000;
+    background: var(--bg-dark);
   }
 
   .floating-icon {
@@ -107,34 +99,29 @@ textarea:focus-visible {
     border: 2px solid rgba(var(--ink-rgb), 0.5);
   }
 
+  /* Theme tokens rather than fixed cyan and white, so these read in both
+     the dark and the light theme */
   .first-name,
   .last-name {
-    -webkit-text-fill-color: #00d4ff;
+    color: var(--text-primary);
+    -webkit-text-fill-color: var(--text-primary);
   }
 
   .hero-role {
-    color: #00d4ff;
+    color: var(--primary-light);
   }
 
   .timeline::before {
-    background: #fff;
+    background: rgb(var(--ink-rgb));
   }
 
   .timeline-dot {
-    background: #fff;
-    border-color: #000;
+    background: var(--bg-dark);
+    border-color: rgb(var(--ink-rgb));
   }
 
-  .timeline-content {
-    border: 2px solid #fff;
-  }
-
-  .company {
-    color: #fff;
-  }
-
-  .achievements li::before {
-    color: #fff;
+  .timeline-card {
+    border: 2px solid rgba(var(--ink-rgb), 0.6);
   }
 
 }

@@ -27,6 +27,8 @@
     align-items: center;
     cursor: pointer;
     transition: all 0.3s ease;
+    text-decoration: none;
+    border-radius: 10px;
   }
   
   .logo:hover {
@@ -47,6 +49,9 @@
     display: flex;
     list-style: none;
     gap: 2rem;
+    /* The outlined Resume pill is taller than the plain links, so line every
+       item up on its text baseline rather than the top of its box */
+    align-items: baseline;
   }
   
   .nav-link {
@@ -61,6 +66,9 @@
     position: relative;
     padding: 0.5rem 0;
     text-decoration: none;
+    /* Links, formerly buttons: keep the button box and line height */
+    display: inline-block;
+    line-height: normal;
   }
   
   .nav-link:hover,
@@ -84,12 +92,28 @@
     width: 100%;
   }
 
-  /* External nav link (e.g. Apps subdomain) */
+  /* External nav link (Resume): an outlined pill, set apart from the
+     in-page section links, matching the hero's outlined button */
   .nav-link-external {
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
     line-height: normal;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(var(--ink-rgb), 0.22);
+    border-radius: 999px;
+    color: var(--text-primary);
+    transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+  }
+
+  .nav-link-external::after {
+    display: none;
+  }
+
+  .nav-link-external:hover {
+    color: var(--text-primary);
+    border-color: var(--primary-color);
+    background: rgba(var(--ink-rgb), 0.06);
   }
 
   .nav-external-icon {
@@ -106,6 +130,31 @@
     align-items: center;
     gap: 0.4rem;
     text-decoration: none;
+  }
+
+  /* Keyboard focus only (no ring after a mouse click), rounded to match the
+     rest of the interface */
+  .nav a:focus:not(:focus-visible),
+  .nav button:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  .nav a:focus-visible,
+  .nav button:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+  }
+
+  .nav-link:not(.nav-link-external):focus-visible {
+    border-radius: 6px;
+    outline-offset: 4px;
+  }
+
+  /* Sections and <main> receive focus after a nav or skip link jump so the
+     next Tab continues from there; they are not controls, so no ring */
+  [data-nav-target]:focus,
+  main#main:focus {
+    outline: none;
   }
 
   /* Mode Toggle */
@@ -255,15 +304,33 @@
     background: rgba(var(--ink-rgb), 0.08);
   }
 
-  /* Mobile dropdown menu — hidden on desktop */
-  .mobile-menu-dropdown {
+  /* Mobile dropdown menu — hidden on desktop, and whenever it is closed */
+  .mobile-menu-dropdown,
+  .mobile-menu-dropdown[hidden] {
     display: none;
   }
 
   /* Navigation Responsive */
   @media (max-width: 768px) {
+    /* Shorter padding offsets the taller 44px controls, keeping the bar
+       about as tall as before */
     .nav {
-      padding: 0.8rem 1rem;
+      padding: 0.5rem 1rem;
+    }
+
+    .logo {
+      padding: 2px;
+    }
+
+    /* The page mode moves into the menu at phone width */
+    .mode-toggle {
+      display: none;
+    }
+
+    .theme-toggle,
+    .nav-hamburger {
+      width: 44px;
+      height: 44px;
     }
 
     .nav-links {
@@ -272,10 +339,6 @@
 
     .nav-link {
       font-size: 0.9rem;
-    }
-
-    .mode-toggle {
-      gap: 0.4rem;
     }
 
     .mode-icon-btn {
@@ -323,21 +386,92 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
+    .mobile-menu-list {
+      list-style: none;
+    }
+
     .mobile-menu-item {
+      display: block;
       background: none;
       border: none;
       border-bottom: 1px solid rgba(var(--ink-rgb), 0.05);
       color: var(--text-secondary);
+      font-family: inherit;
       font-size: 0.95rem;
       font-weight: 500;
+      line-height: normal;
       padding: 0.8rem 0.25rem;
       text-align: left;
+      text-decoration: none;
       cursor: pointer;
       transition: color 0.2s ease;
     }
 
-    .mobile-menu-item:last-child {
+    .mobile-menu-list li:last-child .mobile-menu-item {
       border-bottom: none;
+    }
+
+    .mobile-menu-item:focus-visible {
+      border-radius: 8px;
+      outline-offset: -2px;
+    }
+
+    /* Resume: outlined, as on desktop */
+    .mobile-menu-item-external {
+      justify-content: center;
+      margin-top: 0.5rem;
+      border: 1px solid rgba(var(--ink-rgb), 0.22);
+      border-radius: 8px;
+      color: var(--text-primary);
+    }
+
+    .mobile-menu-list li:last-child .mobile-menu-item-external {
+      border-bottom: 1px solid rgba(var(--ink-rgb), 0.22);
+    }
+
+    /* Professional / Poetry segmented control */
+    .mobile-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-top: 0.75rem;
+      padding: 3px;
+      border: 1px solid rgba(var(--ink-rgb), 0.12);
+      border-radius: 12px;
+      background: rgba(var(--ink-rgb), 0.04);
+    }
+
+    .mobile-mode-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0 0.75rem;
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mobile-mode-option:hover {
+      color: var(--text-primary);
+    }
+
+    .mobile-mode-option.active {
+      color: var(--primary-color);
+      background: rgba(var(--ink-rgb), 0.08);
+      border-color: rgba(var(--ink-rgb), 0.12);
+      font-weight: 600;
+    }
+
+    .mobile-mode-option:focus-visible {
+      outline-offset: 1px;
     }
 
     .mobile-menu-item:hover,
@@ -382,22 +516,10 @@
   font-weight: 600;
 }
 
-/* The outlined Resume button is taller than the plain links, so line every
-   item up on its text baseline rather than the top of its box */
-:root[data-theme="light"] .nav-links {
-  align-items: baseline;
-}
-
-/* Resume: a quiet outlined button, set apart from the in-page section links */
+/* Resume: a quiet outlined pill, set apart from the in-page section links */
 :root[data-theme="light"] .nav-link-external {
-  padding: 0.35rem 0.75rem;
-  border: 1px solid #CBD5E1;
-  border-radius: 8px;
+  border-color: #CBD5E1;
   color: #0F172A;
-}
-
-:root[data-theme="light"] .nav-link-external::after {
-  display: none;
 }
 
 :root[data-theme="light"] .nav-link-external:hover {
@@ -434,8 +556,6 @@
 
 :root[data-theme="light"] .theme-toggle,
 :root[data-theme="light"] .nav-hamburger {
-  width: 36px;
-  height: 36px;
   border-radius: 10px;
   border: 1px solid #E2E8F0;
   background: #FFFFFF;
@@ -461,7 +581,7 @@
 
   /* While the menu is open, dim the page under the whole bar so content
      doesn't show through around the sheet */
-  :root[data-theme="light"] .nav:has(.mobile-menu-dropdown) {
+  :root[data-theme="light"] .nav:has(.mobile-menu-dropdown:not([hidden])) {
     box-shadow: 0 0 0 100vmax rgba(15, 23, 42, 0.25);
     clip-path: inset(0 0 -100vmax 0);
   }
@@ -482,12 +602,30 @@
     border-left-color: #2563EB;
   }
 
-  :root[data-theme="light"] .mobile-menu-item-external {
-    justify-content: center;
-    margin-top: 0.5rem;
+  :root[data-theme="light"] .mobile-menu-item-external,
+  :root[data-theme="light"] .mobile-menu-list li:last-child .mobile-menu-item-external {
     border: 1px solid #CBD5E1;
-    border-radius: 8px;
     color: #0F172A;
+  }
+
+  :root[data-theme="light"] .mobile-mode-switch {
+    border-color: #E2E8F0;
+    background: #F1F5F9;
+  }
+
+  :root[data-theme="light"] .mobile-mode-option {
+    color: #475569;
+  }
+
+  :root[data-theme="light"] .mobile-mode-option:hover {
+    color: #0F172A;
+  }
+
+  :root[data-theme="light"] .mobile-mode-option.active {
+    color: #1D4ED8;
+    background: #FFFFFF;
+    border-color: #E2E8F0;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
   }
 }
 
@@ -544,4 +682,21 @@
 
 :root[data-theme="light"] .personal-mode .mobile-menu-item {
   border-bottom-color: #F0E9DC;
+}
+
+@media (max-width: 768px) {
+  :root[data-theme="light"] .personal-mode .mobile-mode-switch {
+    border-color: #E9E1D2;
+    background: #F6F0E4;
+  }
+
+  :root[data-theme="light"] .personal-mode .mobile-mode-option {
+    color: #3F3A33;
+  }
+
+  :root[data-theme="light"] .personal-mode .mobile-mode-option.active {
+    color: #1E3A8A;
+    background: #FFFDF8;
+    border-color: #E9E1D2;
+  }
 }

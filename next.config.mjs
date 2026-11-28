@@ -15,12 +15,6 @@ const nextConfig = {
     // Enable CSS optimization with critters for critical CSS inlining
     optimizeCss: true,
   },
-  // Compress output
-  compress: true,
-  // Optimize production builds
-  productionBrowserSourceMaps: false,
-  // Enable SWC minification (default in Next.js 14 but explicit for clarity)
-  swcMinify: true,
 };
 
 export default withBundleAnalyzer(nextConfig);

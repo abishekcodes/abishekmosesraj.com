@@ -31,7 +31,7 @@ const AppPreviewCard = ({ app, index }: AppPreviewCardProps) => {
       <div className="app-preview-top">
         <img
           src={app.logo}
-          alt={`${app.name} logo`}
+          alt=""
           className="app-preview-logo"
           width={56}
           height={56}

@@ -7,6 +7,25 @@
     overflow: hidden;
     background: var(--bg-dark);
   }
+
+  /* Dark theme focal point: a soft accent-blue glow behind the heading (the
+     light theme has its own top wash, so --hero-glow is transparent there).
+     It sits under the text and lifts the background only slightly, so text
+     contrast is unchanged in practice. */
+  .hero-enhanced:not(.personal-hero)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 55% 45% at 50% 30%, var(--hero-glow) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @media (min-width: 768px) {
+    .hero-enhanced:not(.personal-hero)::before {
+      background: radial-gradient(ellipse 45% 50% at 30% 42%, var(--hero-glow) 0%, transparent 70%);
+    }
+  }
   
   /* Floating Background Icons - Hidden on mobile, visible on desktop/iPad */
   .floating-icons {
@@ -76,13 +95,9 @@
   .floating-icon:nth-child(27) { top: 58%; right: 38%; animation-duration: 7.3s; }
   .floating-icon:nth-child(28) { bottom: 5%; left: 65%; animation-duration: 8.6s; }
   
-  @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    25% { transform: translateY(-20px) rotate(5deg); }
-    50% { transform: translateY(-10px) rotate(-3deg); }
-    75% { transform: translateY(-15px) rotate(2deg); }
-  }
-  
+  /* `float` keyframes are defined once in app/globals.css (that copy already
+     won the cascade over the one that used to sit here) */
+
   /* Mobile-First Container */
   .hero-container {
     max-width: 1200px;
@@ -135,6 +150,16 @@
     font-weight: 900;
     line-height: 1.1;
     margin-bottom: 1rem;
+  }
+
+  /* Fixed subtitle under the name */
+  .hero-tagline {
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    margin: 0 0 1.5rem;
+    max-width: 34em;
   }
   
   .first-name {
@@ -227,10 +252,29 @@
   }
   
   /* Enhanced Description */
+  /* All role bullet sets share one grid cell (see Hero.tsx), so the block
+     reserves the height of the tallest set at every width and the buttons
+     below stay put while the role rotates */
   .hero-description-new {
+    display: grid;
     margin-bottom: 2rem;
     text-align: left;
     transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .description-set {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+
+  .description-set.is-current {
+    visibility: visible;
+  }
+
+  /* The block's own margin-bottom does the spacing to the buttons (the
+     grid stops the last line's margin collapsing into it) */
+  .description-set .description-line:last-child {
+    margin-bottom: 0;
   }
 
   .hero-description-new.desc-visible {
@@ -302,14 +346,14 @@
   }
 
   .btn-primary-new {
-    background: var(--color-blue);
+    background: var(--btn-primary-bg);
     color: white;
     box-shadow: 0 4px 15px var(--glow-blue);
   }
 
   .btn-primary-new:hover {
     transform: translateY(-2px);
-    background: var(--color-blue-light);
+    background: var(--btn-primary-bg-hover);
     box-shadow: 0 8px 25px var(--glow-blue);
   }
   
@@ -349,6 +393,11 @@
     text-align: center;
     transition: all 0.3s ease;
     backdrop-filter: blur(10px);
+    /* Grid rows stretch both tiles to the taller one; keep the number at
+       the top and let the label wrap beneath it */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
   
   .stat-card:hover {
@@ -370,7 +419,9 @@
     font-size: 0.8rem;
     color: var(--text-secondary);
     font-weight: 500;
-    line-height: 1.2;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+    text-wrap: balance;
   }
   
   /* Tech Preview */
@@ -415,10 +466,14 @@
     color: var(--tech-color, var(--primary-color));
   }
   
+  /* 0.75rem (12px) at every width; it used to drop to 8-10px */
   .tech-icon-item span {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     color: var(--text-secondary);
     text-align: center;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
   
   /* Scroll Indicator */
@@ -495,7 +550,9 @@
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
       gap: 2.5rem;
-      align-items: center;
+      /* Top-align the columns: centring dropped the stats panel ~90px below
+         the start of the text */
+      align-items: start;
       text-align: left;
       max-width: 1000px;
     }
@@ -532,11 +589,12 @@
     }
 
     .stat-label {
-      font-size: 0.7rem;
+      font-size: 0.75rem;
     }
 
+    /* Two per row: four 12px labels do not fit the narrow tablet column */
     .tech-icons-grid {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, 1fr);
     }
 
     .tech-preview {
@@ -545,10 +603,6 @@
 
     .tech-icon-item svg {
       font-size: 1.1rem;
-    }
-
-    .tech-icon-item span {
-      font-size: 0.6rem;
     }
 
     .cta-buttons-new {
@@ -585,7 +639,7 @@
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
       gap: 4rem;
-      align-items: center;
+      align-items: start;
       text-align: left;
       max-width: 1200px;
     }
@@ -669,6 +723,14 @@
       padding-right: 1.5rem; /* Offset for feather icon below */
     }
 
+    /* Same order as the role line; DOM order keeps it above the role */
+    .hero-tagline {
+      order: 3;
+      font-size: 0.95rem;
+      margin: 0 auto -0.5rem;
+      max-width: 26em;
+    }
+
     .hero-role-container {
       order: 3;
       font-size: 1.2rem;
@@ -686,7 +748,7 @@
     /* Description after role */
     .hero-description-new {
       order: 4;
-      margin-bottom: 0;
+      margin-bottom: 0.4rem;
     }
 
     .description-line {
@@ -747,8 +809,8 @@
     }
 
     .stat-label {
-      font-size: 0.6rem;
-      line-height: 1.2;
+      font-size: 0.7rem;
+      line-height: 1.25;
     }
 
     /* Tech preview - move up */
@@ -760,7 +822,7 @@
     }
 
     .tech-preview-title {
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       margin-bottom: 0.6rem;
     }
 
@@ -776,10 +838,6 @@
 
     .tech-icon-item svg {
       font-size: 1.1rem;
-    }
-
-    .tech-icon-item span {
-      font-size: 0.6rem;
     }
 
     .floating-icon {
@@ -828,7 +886,11 @@
     }
 
     .hero-description-new {
-      margin-bottom: 0;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-tagline {
+      font-size: 0.9rem;
     }
 
     .description-line {
@@ -871,7 +933,7 @@
     }
 
     .stat-label {
-      font-size: 0.55rem;
+      font-size: 0.7rem;
     }
 
     /* Tech preview */
@@ -882,7 +944,7 @@
     }
 
     .tech-preview-title {
-      font-size: 0.6rem;
+      font-size: 0.75rem;
       margin-bottom: 0.4rem;
     }
 
@@ -898,10 +960,6 @@
 
     .tech-icon-item svg {
       font-size: 0.9rem;
-    }
-
-    .tech-icon-item span {
-      font-size: 0.5rem;
     }
 
     .floating-icon {
@@ -972,7 +1030,7 @@
     }
 
     .stat-label {
-      font-size: 0.6rem;
+      font-size: 0.7rem;
     }
 
     .tech-icon-item {
@@ -981,10 +1039,6 @@
 
     .tech-icon-item svg {
       font-size: 0.9rem;
-    }
-
-    .tech-icon-item span {
-      font-size: 0.5rem;
     }
 
     .floating-icon {
@@ -996,7 +1050,7 @@
     }
 
     .tech-preview-title {
-      font-size: 0.6rem;
+      font-size: 0.75rem;
     }
   }
   
@@ -1023,6 +1077,8 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
+    /* The portfolio grid top-aligns its columns; this one stays centred */
+    align-items: center;
     text-align: center;
   }
 
@@ -1034,7 +1090,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-    font-family: 'Lato', sans-serif;
+    font-family: var(--font-lato), 'Lato', sans-serif;
     font-style: italic;
     font-weight: 300;
     letter-spacing: 0.02em;

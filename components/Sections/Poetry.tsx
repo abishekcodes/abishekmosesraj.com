@@ -85,7 +85,7 @@ const Poetry: React.FC = () => {
       fullContent: extractFullContent(content),
       pubDate: formatDate(pubDate),
       link: cleanLink,
-      thumbnail: thumbnail || extractImage(content),
+      thumbnail: safeImageUrl(thumbnail || extractImage(content)) ?? null,
       imageCaption: extractFigcaption(content)
     };
   };
@@ -124,6 +124,23 @@ const Poetry: React.FC = () => {
     fetchPoetry();
   }, []);
 
+  // Parse feed HTML into an inert document (DOMParser never runs scripts or
+  // loads images), unlike assigning innerHTML on a live element, where
+  // <img onerror=...> would fire even when the element is detached.
+  const parseHtml = (html: string): HTMLElement =>
+    new DOMParser().parseFromString(html, 'text/html').body;
+
+  // Only plain https image URLs reach <img src> and the CSS url() below.
+  const safeImageUrl = (value: string | null | undefined): string | undefined => {
+    if (!value) return undefined;
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' ? url.href : undefined;
+    } catch {
+      return undefined;
+    }
+  };
+
   const extractImage = (html: string): string | null => {
     const figureMatch = html.match(/<figure[^>]*>[\s\S]*?<img[^>]+src=["']([^"']+)["']/i);
     if (figureMatch && figureMatch[1]) {
@@ -142,16 +159,13 @@ const Poetry: React.FC = () => {
     const figcaptionMatch = html.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/i);
     if (figcaptionMatch && figcaptionMatch[1]) {
       // Clean up the caption - remove HTML tags and decode entities
-      const temp = document.createElement('div');
-      temp.innerHTML = figcaptionMatch[1];
-      return temp.textContent?.trim() || null;
+      return parseHtml(figcaptionMatch[1]).textContent?.trim() || null;
     }
     return null;
   };
 
   const cleanContent = (html: string): string => {
-    const temp = document.createElement('div');
-    temp.innerHTML = html;
+    const temp = parseHtml(html);
 
     temp.querySelectorAll('img').forEach(img => img.remove());
 
@@ -183,13 +197,10 @@ const Poetry: React.FC = () => {
       .replace(/<figure[^>]*>.*?<\/figure>/gi, '');
 
     const decodeEntities = (text: string): string => {
-      const textarea = document.createElement('textarea');
-      textarea.innerHTML = text;
-      return textarea.value;
+      return parseHtml(text).textContent || '';
     };
 
-    const temp = document.createElement('div');
-    temp.innerHTML = mainContent;
+    const temp = parseHtml(mainContent);
 
     temp.querySelectorAll('img, figure, figcaption').forEach(el => el.remove());
 
@@ -342,14 +353,31 @@ const PoemCard: React.FC<PoemCardProps> = ({ poem, index, onReadMore }) => {
     <article
       ref={cardRef}
       className={`poem-card ${isVisible ? 'poem-card-visible' : ''}`}
-      onClick={onReadMore}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => e.key === 'Enter' && onReadMore()}
     >
+      {/* Full-card button: the article and its heading stay normal content for
+          screen readers, and Enter/Space work natively. */}
+      <button
+        type="button"
+        aria-label={`Read poem: ${poem.title}`}
+        aria-haspopup="dialog"
+        onClick={onReadMore}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          padding: 0,
+          border: 0,
+          background: 'transparent',
+          cursor: 'pointer',
+          borderRadius: 'inherit',
+          outlineOffset: '-3px',
+          zIndex: 2,
+        }}
+      />
       {poem.thumbnail && (
         <div className="poem-thumbnail">
-          <img src={poem.thumbnail} alt={poem.title} width={300} height={200} />
+          <img src={poem.thumbnail} alt="" width={300} height={200} />
         </div>
       )}
       <div className="poem-content">
@@ -501,7 +529,7 @@ const PoemModal: React.FC<PoemModalProps> = ({ poem, onClose, onPrev, onNext, cu
       {/* Sticky header */}
       <div
         className="poem-modal-sticky-header"
-        style={!isCtaSlide && displayPoem?.thumbnail ? { '--header-bg-image': `url(${displayPoem.thumbnail})` } as React.CSSProperties : undefined}
+        style={!isCtaSlide && displayPoem?.thumbnail ? { '--header-bg-image': `url("${displayPoem.thumbnail}")` } as React.CSSProperties : undefined}
       >
         {!isCtaSlide && (
           <div className="poem-modal-header-date" title={displayPoem?.pubDate}>
@@ -541,7 +569,7 @@ const PoemModal: React.FC<PoemModalProps> = ({ poem, onClose, onPrev, onNext, cu
           {displayPoem?.thumbnail && (
             <figure className="poem-modal-figure">
               <div className="poem-modal-image">
-                <img src={displayPoem.thumbnail} alt={displayPoem.title} width={400} height={220} />
+                <img src={displayPoem.thumbnail} alt="" width={400} height={220} />
               </div>
               {displayPoem.imageCaption && (
                 <figcaption className="poem-modal-caption">{displayPoem.imageCaption}</figcaption>

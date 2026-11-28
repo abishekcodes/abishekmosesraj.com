@@ -8,8 +8,15 @@ const SYSTEM_QUERY = '(prefers-color-scheme: light)';
 const readTheme = (): Theme =>
   document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 
+const THEME_COLORS: Record<Theme, string> = { dark: '#000000', light: '#F8FAFC' };
+
 const applyTheme = (theme: Theme) => {
   document.documentElement.setAttribute('data-theme', theme);
+  // layout.tsx emits one theme-color tag per system scheme; set both so a
+  // manual choice that differs from the system setting still wins
+  document
+    .querySelectorAll('meta[name="theme-color"]')
+    .forEach((m) => m.setAttribute('content', THEME_COLORS[theme]));
 };
 
 /**
@@ -21,7 +28,9 @@ const useTheme = () => {
   const [theme, setTheme] = useState<Theme>('dark');
 
   useEffect(() => {
-    setTheme(readTheme());
+    const initial = readTheme();
+    applyTheme(initial);
+    setTheme(initial);
 
     const media = window.matchMedia(SYSTEM_QUERY);
     const onSystemChange = (e: MediaQueryListEvent) => {

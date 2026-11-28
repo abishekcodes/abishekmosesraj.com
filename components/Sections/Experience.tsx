@@ -134,7 +134,7 @@ const TechBadge: React.FC<TechBadgeProps> = ({ tech, index }) => {
                 {isBrandIcon ? (
                     <CustomIcon name={tech.name} />
                 ) : iconUrl ? (
-                    <img src={iconUrl} alt={tech.name} className="tech-icon" width={28} height={28} />
+                    <img src={iconUrl} alt="" className="tech-icon" width={28} height={28} />
                 ) : (
                     <CustomIcon name={tech.name} />
                 )}
@@ -199,7 +199,7 @@ const Experience = () => {
                     <p className="experience-eyebrow">Career</p>
                     <h2 className="experience-title">Professional Journey</h2>
                     <p className="experience-subtitle">
-                        Building scalable systems. Leading teams. Driving impact.
+                        From ML data work at Amazon to a GenAI banking assistant at Thoughtworks.
                     </p>
                 </div>
 

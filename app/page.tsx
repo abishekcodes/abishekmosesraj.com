@@ -26,6 +26,8 @@ const AppContent = () => {
   const isAppsDomain = useIsAppsDomain();
   const modeSwitchClass = hasSwitched ? 'mode-switch' : '';
 
+  // Every section in page order, including ones without a nav item
+  // ("articles"): the nav shows no highlight while those are on screen.
   const professionalSections = ['home', 'skills', 'experience', 'projects', 'apps', 'articles', 'about', 'contact'];
   const personalSections = ['home', 'poetry', 'contact'];
   const appsDomainSections = ['apps', 'about', 'contact'];
@@ -37,9 +39,11 @@ const AppContent = () => {
 
   return (
     <div className={`App${!isAppsDomain && mode === 'personal' ? ' personal-mode' : ''}`}>
+      {/* First focusable element on the page */}
+      <a className="skip-link" href="#main">Skip to content</a>
       <BackgroundAnimation />
       <Navigation activeSection={activeSection} />
-      <main>
+      <main id="main" tabIndex={-1}>
         {isAppsDomain ? (
           <>
             <Apps />

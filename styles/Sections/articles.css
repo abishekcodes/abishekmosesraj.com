@@ -72,14 +72,15 @@
     text-decoration: none;
     position: relative;
     margin-bottom: 3rem;
-    opacity: 0;
-    transform: translateY(30px);
     transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
-.featured-article.article-card-visible {
-    opacity: 1;
-    transform: translateY(0);
+/* Hidden until revealed, only while JS is running (html.js-reveal is set by
+   the pre-paint script), so pre-rendered content shows without JS */
+html.js-reveal .featured-article:not(.article-card-visible),
+html.js-reveal .article-card:not(.article-card-visible) {
+    opacity: 0;
+    transform: translateY(30px);
 }
 
 .featured-article::before {
@@ -113,7 +114,9 @@
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    /* White text: 4.83:1 on #DC2626, 5.18:1 on #C2410C (the former
+       #FF6B6B to #FF8E53 was 2.3-2.8:1) */
+    background: linear-gradient(135deg, #DC2626, #C2410C);
     color: white;
     padding: 0.4rem 0.85rem;
     border-radius: 20px;
@@ -122,7 +125,7 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
     z-index: 2;
-    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.35);
 }
 
 .featured-badge svg {
@@ -273,16 +276,9 @@
     border: 1px solid rgba(var(--ink-rgb), 0.06);
     transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
     position: relative;
-    opacity: 0;
-    transform: translateY(30px);
     text-decoration: none;
     display: flex;
     flex-direction: column;
-}
-
-.article-card-visible {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 .article-card::before {
@@ -413,7 +409,9 @@
     bottom: 0;
     left: 0;
     right: 0;
-    background: var(--article-gradient);
+    /* A 35% black scrim keeps white text at 4.77:1 or better on every
+       article gradient (bare #FF9900 orange was 2.14:1) */
+    background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), var(--article-gradient);
     color: white;
     padding: 0.75rem;
     display: flex;

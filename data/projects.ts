@@ -40,8 +40,7 @@ const projectsData: Project[] = [
     solution: 'Contributed to a billing system with real-time usage metering and Stripe/Razorpay integration. Worked on a self-service console for plan customization, user tracking, and revenue dashboards.',
     impact: [
       'Processes payments for thousands of API customers',
-      'Handles millions of metered API calls',
-      'Multi-gateway options (Stripe + Razorpay)'
+      'Handles millions of metered API calls'
     ],
     highlights: [
       'Multi-gateway payment integration',
@@ -56,7 +55,7 @@ const projectsData: Project[] = [
     icon: TrendingUp,
     title: 'Real-time Sports Editor',
     description: 'Real-time data editing platform for live sports coverage with sub-second latency.',
-    techStack: ['Python', 'Kafka', 'RabbitMQ', 'Cassandra', 'DynamoDB'],
+    techStack: ['Python', 'WebSockets', 'Kafka', 'RabbitMQ', 'Cassandra', 'DynamoDB', 'Meilisearch'],
     role: 'Tech Lead (Team of 5)',
     status: 'production',
     company: 'Roanuz',
@@ -64,15 +63,14 @@ const projectsData: Project[] = [
     problem: 'Live sports coverage required real-time data entry with multiple editors working simultaneously. The legacy system had latency issues.',
     solution: 'Led a team of 5 engineers, driving code reviews and technical mentorship. Collaborated on system design and defined backend API contracts. Coordinated infrastructure setup and migration planning with minimal downtime.',
     impact: [
-      'Faster data entry compared to the legacy system',
       'Sub-second latency for live updates',
       'Supports concurrent editors'
     ],
     highlights: [
       'Event-driven architecture',
-      'Sub-second latency',
-      'Concurrent editing support',
-      'Legacy system migration'
+      'Scorecard building optimized with Kafka',
+      'Moved off the legacy editor with minimal downtime',
+      'Deployed across 5 EC2 servers and 4 AWS managed services'
     ],
     learnings: 'Developed skills in mentoring engineers, business considerations for migrations, and event-driven architecture.'
   },
@@ -88,17 +86,14 @@ const projectsData: Project[] = [
     problem: 'Deployments were manual, error-prone, and caused downtime. The team needed reliable frequent deployments.',
     solution: 'Implemented CI/CD pipeline with CodePipeline, ECR, and ECS. Added canary deployments with automatic rollback.',
     impact: [
-      'Zero-downtime deployments',
-      'Increased deployment frequency',
-      'Reduced rollback time'
+      'Zero-downtime deployments'
     ],
     highlights: [
-      'Zero-downtime deployments',
       'Canary release strategy',
       'Automated rollback',
       'Infrastructure as Code'
     ],
-    learnings: 'Mastered AWS deployment services, container orchestration, and infrastructure as code.'
+    learnings: 'Gained hands-on experience with AWS deployment services, container orchestration, and infrastructure as code.'
   },
   {
     id: 'internal-framework',
@@ -112,15 +107,12 @@ const projectsData: Project[] = [
     problem: 'Internal framework lacked built-in search and message queue processing, requiring teams to implement these patterns from scratch.',
     solution: 'Integrated Elasticsearch for search capabilities, designed serverless task orchestration, and established dependency management pipelines.',
     impact: [
-      'Onboarded multiple teams to adopt the framework',
-      'Reduced operational overhead',
-      'Streamlined cross-project integrations'
+      'Onboarded and mentored 2 teams (6 developers) onto the framework'
     ],
     highlights: [
       'Search integration',
       'Serverless orchestration',
-      'Dependency management pipeline',
-      'Cross-team framework adoption'
+      'Dependency management pipeline'
     ],
     learnings: 'Learned the importance of developer advocacy, documentation, and smooth onboarding for internal tools.'
   },

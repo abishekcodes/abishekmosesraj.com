@@ -50,7 +50,8 @@
   /* Text */
   --text-primary: #F8FAFC;
   --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  /* #7A8699 is 5.12:1 on the #111 cards and 5.70:1 on #000 (AA needs 4.5) */
+  --text-muted: #7A8699;
 
   /* Theme channels, used as rgba(var(--x-rgb), alpha) so one set of rules
      serves both themes. ink tints surfaces toward the text colour, canvas
@@ -69,6 +70,32 @@
   --surface-40-rgb: 40, 40, 40;
   --modal-top: #1a1a1a;
   --modal-bottom: #0d0d0d;
+
+  /* Solid primary button fill. #3B82F6 is only 3.68:1 behind white text;
+     #2563EB is 5.17:1 and its hover #1D4ED8 is 6.70:1. The light theme
+     already used these two values, so one definition serves both. */
+  --btn-primary-bg: #2563EB;
+  --btn-primary-bg-hover: #1D4ED8;
+
+  /* Brand orange used as a solid icon tile (white glyph): #EA580C keeps the
+     glyph at 3.56:1, above the 3:1 needed for non-text graphics */
+  --color-orange: #EA580C;
+
+  /* "Live" status pills: calm green in both themes instead of neon mint.
+     Text #4ADE80 on #052E16 is 8.55:1. */
+  --live-bg: #052E16;
+  --live-text: #4ADE80;
+  --live-border: #166534;
+
+  /* Soft accent-blue glow behind the hero heading (dark theme only; the
+     light theme has its own wash) */
+  --hero-glow: rgba(59, 130, 246, 0.14);
+
+  /* Ambient page background behind every section, in the site palette
+     (blue, green, gold) rather than unrelated cyan/teal/red */
+  --bg-ambient-1: rgba(59, 130, 246, 0.08);
+  --bg-ambient-2: rgba(34, 197, 94, 0.06);
+  --bg-ambient-3: rgba(245, 158, 11, 0.04);
 
   /* RGB Gradients */
   --gradient-primary: linear-gradient(135deg, #3B82F6 0%, #22C55E 100%);
@@ -146,6 +173,19 @@
   --modal-top: #FFFFFF;
   --modal-bottom: #F8FAFC;
 
+  --color-orange: #C2410C;
+
+  /* #166534 on #DCFCE7 is 6.49:1 */
+  --live-bg: #DCFCE7;
+  --live-text: #166534;
+  --live-border: #BBF7D0;
+
+  --hero-glow: transparent;
+
+  --bg-ambient-1: rgba(37, 99, 235, 0.05);
+  --bg-ambient-2: rgba(22, 163, 74, 0.03);
+  --bg-ambient-3: transparent;
+
   --glow-color: rgba(37, 99, 235, 0.18);
   --glow-gold: rgba(217, 119, 6, 0.18);
   --glow-green: rgba(22, 163, 74, 0.18);
@@ -169,7 +209,8 @@
 
 /* Light theme surfaces: cards are white with a defined edge rather than a
    faint ink tint (which reads as dirty grey on a light page), section glow
-   washes are dropped, and sections alternate white / off-white */
+   washes are dropped, and sections alternate white / off-white. At phone
+   width about.css flattens .story-card into divided text in both themes. */
 :root[data-theme="light"] .skill-card,
 :root[data-theme="light"] .timeline-card,
 :root[data-theme="light"] .app-preview-card,
@@ -220,7 +261,19 @@
 :root[data-theme="light"] .experience,
 :root[data-theme="light"] .apps-preview,
 :root[data-theme="light"] .about {
-  background: #F8FAFC;
+  background: #F1F5F9;
+}
+
+/* A hairline where sections meet, so white and off-white bands read as
+   separate sections rather than one washed-out page */
+:root[data-theme="light"] .skills,
+:root[data-theme="light"] .experience,
+:root[data-theme="light"] .projects,
+:root[data-theme="light"] .apps-preview,
+:root[data-theme="light"] .apps,
+:root[data-theme="light"] .articles,
+:root[data-theme="light"] .about {
+  border-top: 1px solid #E2E8F0;
 }
 
 /* Poetry in light theme: warm paper instead of cool slate */
@@ -243,6 +296,8 @@
   --primary-light: #3730A3;
   --primary-dark: #172554;
   --glow-blue: rgba(30, 58, 138, 0.15);
+  --btn-primary-bg: #1E3A8A;
+  --btn-primary-bg-hover: #172554;
   --poetry-oxblood: #7F1D1D;
   --poetry-rule: #E9E1D2;
   --poetry-muted: #6B6254;
@@ -290,15 +345,25 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Native anchor jumps (#id in the URL, links without the scripted scroll)
+   stop below the ~60px sticky header instead of tucking the heading under
+   it. Navigation.tsx scrolls with window.scrollTo to an explicit offset, which
+   scroll-margin does not affect, so its landing point is unchanged. */
+section[id],
+footer[id] {
+  scroll-margin-top: 64px;
+}
+
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background: var(--bg-dark);
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
 }
 
-/* Container and Section Utilities */
+/* Container and Section Utilities (the only definitions; utilities.css no
+   longer repeats them) */
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -307,6 +372,7 @@ body {
 
 .section-title {
   font-size: 3rem;
+  font-weight: 800;
   text-align: center;
   margin-bottom: 3rem;
   background: linear-gradient(135deg, var(--color-blue), var(--color-blue-light));
@@ -338,6 +404,8 @@ body {
   }
 }
 
+/* Shared by the hero's floating icons and the page background
+   (.bg-animation below) */
 @keyframes float {
   0%, 100% {
     transform: translateY(0px) rotate(0deg);
@@ -355,12 +423,25 @@ body {
   animation: fadeIn 0.6s ease-out;
 }
 
-/* Focus States for Accessibility */
-.btn:focus,
-.nav-link:focus,
-.footer-link:focus {
-  outline: 2px solid var(--primary-color);
-  outline-offset: 2px;
+/* Ambient page background (rendered by components/Layout/BackgroundAnimation) */
+.bg-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle at 20% 80%, var(--bg-ambient-1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, var(--bg-ambient-2) 0%, transparent 50%),
+              radial-gradient(circle at 40% 40%, var(--bg-ambient-3) 0%, transparent 50%);
+  animation: float 20s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-animation {
+    animation: none;
+  }
 }
 
 /* Custom Scrollbar */

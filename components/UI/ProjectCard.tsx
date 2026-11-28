@@ -19,10 +19,6 @@ const ProjectCard = ({ project, index, onCardClick }: ProjectCardProps) => {
       <div
         ref={cardRef}
         className={`project-card ${isVisible ? 'project-card-visible' : ''}`}
-        onClick={() => onCardClick(project)}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => e.key === 'Enter' && onCardClick(project)}
       >
         <div className="project-header">
           <span className="project-icon">
@@ -30,7 +26,18 @@ const ProjectCard = ({ project, index, onCardClick }: ProjectCardProps) => {
           </span>
         </div>
         <div className="project-content">
-          <h3 className="project-title">{project.title}</h3>
+          <h3 className="project-title">
+            {/* A real button stretched over the whole card (see projects.css),
+                so the heading stays a heading and Enter/Space work natively. */}
+            <button
+              type="button"
+              className="project-title-button"
+              aria-haspopup="dialog"
+              onClick={() => onCardClick(project)}
+            >
+              {project.title}
+            </button>
+          </h3>
           <p className="project-description">{project.description}</p>
 
           <div className="project-role">

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { LayoutGrid, Mail } from 'lucide-react';
+import { FileText, LayoutGrid, Mail } from 'lucide-react';
 import BrandIcon from '@/components/UI/BrandIcon';
 import { usePageMode } from '@/context/PageModeContext';
 import useIsAppsDomain from '@/hooks/useIsAppsDomain';
@@ -34,7 +34,19 @@ const Footer = () => {
                   <span className="social-icon-circle email">
                     <Mail size={20} />
                   </span>
-                  <span className="social-text">Email</span>
+                  <span className="social-text">contact@abishekmosesraj.com</span>
+                </a>
+                <a
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-connect"
+                  aria-label="Open resume"
+                >
+                  <span className="social-icon-circle resume">
+                    <FileText size={20} />
+                  </span>
+                  <span className="social-text">Resume</span>
                 </a>
                 <a
                   href="https://linkedin.com/in/abishekmosesraj"
@@ -85,7 +97,7 @@ const Footer = () => {
                   <span className="social-icon-circle email">
                     <Mail size={20} />
                   </span>
-                  <span className="social-text">Email</span>
+                  <span className="social-text">contact@abishekmosesraj.com</span>
                 </a>
                 <a
                   href="https://medium.com/@RiversOfThought"
@@ -96,13 +108,13 @@ const Footer = () => {
                   <span className="social-icon-circle medium">
                     <BrandIcon name="medium" size={20} />
                   </span>
-                  <span className="social-text">Connect on Medium</span>
+                  <span className="social-text">Medium</span>
                 </a>
               </div>
             )}
           </div>
           <p className="footer-text">
-            © {new Date().getFullYear()} Abishek Moses Raj. {isProfessional ? 'Crafted with passion for technology.' : 'Words from the heart.'}
+            © {new Date().getFullYear()} Abishek Moses Raj. {!isProfessional && 'Words from the heart.'}
           </p>
         </div>
       </footer>

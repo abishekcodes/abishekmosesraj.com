@@ -26,10 +26,11 @@ const experienceData: Experience[] = [
     position: 'Tech Lead',
     duration: 'Dec 2021 - May 2025 | Chennai, India',
     achievements: [
-      'Led a development team of 5 engineers in designing scalable Python-based solutions',
-      'Designed AWS infrastructure for high availability and better performance',
-      'Implemented DevOps practices with zero-downtime canary deployments',
-      'Led cost optimization initiatives, cutting infrastructure costs 50% ($18K to $9K/month)'
+      'Led a team of 5 engineers building scalable Python-based sports data management and analytics platforms',
+      'Led the team that built a real-time collaborative sports editing platform using WebSockets, improving team productivity and data accuracy',
+      'Designed AWS infrastructure for high availability',
+      'Implemented Docker and AWS ECS containerization with zero-downtime canary deployments, speeding up deployments',
+      'Led AWS cost optimization, cutting AWS spend 50% ($18K to $9K/month)'
     ],
     techStack: [
       { name: 'ECS', icon: 'ecs', custom: true },
@@ -46,9 +47,9 @@ const experienceData: Experience[] = [
     position: 'Software Engineer',
     duration: 'May 2019 - Dec 2021 | Chennai, India',
     achievements: [
-      'Developed and optimized REST APIs for sports analytics platforms',
-      'Set up cloud infrastructure ensuring scalability for millions of daily requests',
-      'Improved IT Operations Support with proper workload tracking',
+      'Developed and optimized REST APIs for sports analytics platforms handling 50,000 requests/hour at average load',
+      'Set up AWS infrastructure for cricket and football data, designed to scale from day one',
+      'Improved IT Operations Support with workload tracking, leading to a dedicated IT Ops team',
       'Recognized as Standout Performer for 2021'
     ],
     techStack: [

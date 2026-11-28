@@ -6,7 +6,10 @@
     padding: 6rem 2rem;
     background: var(--bg-dark);
     position: relative;
+    /* clip, not hidden: hidden makes .about a scroll container, which would
+       stop the sticky highlights column below from sticking */
     overflow: hidden;
+    overflow: clip;
 }
 
 .about::before {
@@ -57,6 +60,12 @@
     align-items: start;
 }
 
+/* Apps hostname: a single story card, no highlights column */
+.about-content:not(:has(.about-highlights)) {
+    grid-template-columns: minmax(0, 760px);
+    justify-content: center;
+}
+
 /* ============================================================================ */
 /* STORY CARDS */
 /* ============================================================================ */
@@ -65,14 +74,20 @@
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    opacity: 0;
-    transform: translateY(30px);
     transition: all 0.6s ease;
 }
 
-.about-story-visible {
-    opacity: 1;
-    transform: translateY(0);
+/* Hidden until revealed, only while JS is running (html.js-reveal is set by
+   the pre-paint script), so pre-rendered content shows without JS */
+html.js-reveal .about-story:not(.about-story-visible),
+html.js-reveal .about-highlights:not(.about-highlights-visible) {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+html.js-reveal .about-highlights:not(.about-highlights-visible) .highlight-card {
+    opacity: 0;
+    transform: translateX(20px);
 }
 
 .story-card {
@@ -114,7 +129,7 @@
     margin: 0;
 }
 
-.company-name {
+.story-card .company-name {
     color: var(--primary-color);
     font-weight: 600;
 }
@@ -127,14 +142,16 @@
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-    opacity: 0;
-    transform: translateY(30px);
     transition: all 0.6s ease 0.2s;
 }
 
-.about-highlights-visible {
-    opacity: 1;
-    transform: translateY(0);
+/* Desktop: the three short highlight cards stay in view while the longer
+   story column scrolls past, instead of leaving an empty area beside it */
+@media (min-width: 769px) {
+    .about-highlights {
+        position: sticky;
+        top: 96px;
+    }
 }
 
 .highlight-card {
@@ -148,13 +165,6 @@
     border: 1px solid rgba(var(--ink-rgb), 0.06);
     transition: all 0.4s ease;
     transition-delay: var(--delay);
-    opacity: 0;
-    transform: translateX(20px);
-}
-
-.about-highlights-visible .highlight-card {
-    opacity: 1;
-    transform: translateX(0);
 }
 
 .highlight-card:hover {
@@ -316,13 +326,28 @@
         display: none;
     }
 
+    /* The light theme gives cards a white box with a border and shadow
+       (globals.css); at this width the story is flat text with dividers in
+       both themes, so undo that here with a more specific selector */
+    :root[data-theme="light"] .about-story .story-card,
+    :root[data-theme="light"] .about-story .story-card:hover {
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #CBD5E1;
+        box-shadow: none;
+    }
+
+    :root[data-theme="light"] .about-story .story-card:last-child {
+        border-bottom: none;
+    }
+
     .story-card p {
         font-size: 1rem;
         line-height: 1.75;
         color: var(--text-secondary);
     }
 
-    .company-name {
+    .story-card .company-name {
         position: relative;
         background: linear-gradient(135deg, var(--primary-color), #8B5CF6);
         -webkit-background-clip: text;

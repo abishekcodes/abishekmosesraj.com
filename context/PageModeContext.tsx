@@ -21,6 +21,7 @@ interface PageModeProviderProps {
 const PageModeContext = createContext<PageModeContextType | null>(null);
 
 const STORAGE_KEY = 'pageMode';
+const POETRY_TITLE = 'Poetry by Abishek Moses Raj';
 
 export const PageModeProvider: React.FC<PageModeProviderProps> = ({ children }) => {
   const [mode, setMode] = useState<PageMode>('professional');
@@ -66,6 +67,17 @@ export const PageModeProvider: React.FC<PageModeProviderProps> = ({ children }) 
       url.searchParams.delete('kind');
     }
     window.history.replaceState({}, '', url);
+  }, [mode, isInitialized]);
+
+  // Poetry view gets its own tab title; the default is restored on leaving.
+  // The apps subdomain never shows poetry, so its title is left alone.
+  useEffect(() => {
+    if (!isInitialized || mode !== 'personal' || isAppsHost()) return;
+    const previous = document.title;
+    document.title = POETRY_TITLE;
+    return () => {
+      document.title = previous;
+    };
   }, [mode, isInitialized]);
 
   const toggleMode = () => {

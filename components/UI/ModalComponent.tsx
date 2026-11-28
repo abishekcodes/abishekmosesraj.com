@@ -125,6 +125,13 @@ const ModalComponent: React.FC<ModalComponentProps> = ({
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      // Arrow keys belong to form controls (caret movement, option choice)
+      // and to native scrolling when nothing in the modal is handling them.
+      const target = e.target as HTMLElement | null;
+      const inFormControl =
+        !!target &&
+        (target.isContentEditable ||
+          ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
       // Keep Tab cycling within the modal (side nav buttons sit on the backdrop)
       if (e.key === 'Tab' && backdropRef.current) {
         const focusable = Array.from(
@@ -145,20 +152,11 @@ const ModalComponent: React.FC<ModalComponentProps> = ({
           first.focus();
         }
       }
+      if (inFormControl || e.defaultPrevented) return;
       if (e.key === 'ArrowLeft' && onPrev) onPrev();
       if (e.key === 'ArrowRight' && onNext) onNext();
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        if (modalBodyRef.current) {
-          modalBodyRef.current.scrollBy({ top: 100, behavior: 'smooth' });
-        }
-      }
-      if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        if (modalBodyRef.current) {
-          modalBodyRef.current.scrollBy({ top: -100, behavior: 'smooth' });
-        }
-      }
+      // Up/Down are not used for navigation; the browser scrolls the focused
+      // modal body natively, so they are left alone.
     };
 
     if (isOpen) {
@@ -216,6 +214,9 @@ const ModalComponent: React.FC<ModalComponentProps> = ({
   const containerClass = `modal-component modal-component--${variant} ${modalClassName || ''}`.trim();
   const bodyClass = `modal-component-body modal-component-body--${variant} ${bodyClassName || ''}`.trim();
 
+  // Two navigation pairs (side and footer) exist, so their names must differ
+  const noun = variant === 'project' ? 'project' : variant === 'poem' ? 'poem' : 'item';
+
   const renderNavIcon = (direction: 'prev' | 'next') => {
     if (decorativeNav) {
       return (
@@ -235,7 +236,7 @@ const ModalComponent: React.FC<ModalComponentProps> = ({
         <button
           className={`modal-component-nav modal-component-nav--prev modal-component-nav--${variant} ${decorativeNav ? 'modal-component-nav--decorative' : ''}`}
           onClick={onPrev}
-          aria-label="Previous"
+          aria-label={`Previous ${noun}`}
         >
           {renderNavIcon('prev')}
         </button>
@@ -291,7 +292,7 @@ const ModalComponent: React.FC<ModalComponentProps> = ({
                 className="modal-component-footer-nav"
                 onClick={onPrev || undefined}
                 disabled={!onPrev}
-                aria-label="Previous"
+                aria-label={`Previous ${noun} (footer)`}
               >
                 {decorativeNav ? '‹' : <ChevronLeft size={20} />}
               </button>
@@ -309,7 +310,7 @@ const ModalComponent: React.FC<ModalComponentProps> = ({
                   className="modal-component-footer-nav"
                   onClick={onNext || undefined}
                   disabled={!onNext}
-                  aria-label="Next"
+                  aria-label={`Next ${noun} (footer)`}
                 >
                   {decorativeNav ? '›' : <ChevronRight size={20} />}
                 </button>
@@ -327,7 +328,7 @@ const ModalComponent: React.FC<ModalComponentProps> = ({
           <button
             className={`modal-component-nav modal-component-nav--next modal-component-nav--${variant} ${decorativeNav ? 'modal-component-nav--decorative' : ''}`}
             onClick={onNext}
-            aria-label="Next"
+            aria-label={`Next ${noun}`}
           >
             {renderNavIcon('next')}
           </button>

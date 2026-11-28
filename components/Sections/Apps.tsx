@@ -22,7 +22,7 @@ const AppCard = ({ app, index }: AppCardProps) => {
       <div className="app-card-header">
         <img
           src={app.logo}
-          alt={`${app.name} logo`}
+          alt=""
           className="app-card-logo"
           width={84}
           height={84}
@@ -85,7 +85,7 @@ const Apps = () => {
       <div className="apps-container">
         <div className="apps-header">
           <p className="apps-eyebrow">App Showcase</p>
-          <h2 className="apps-title">Apps I've Built</h2>
+          <h1 className="apps-title">Apps I've Built</h1>
           <p className="apps-subtitle">
             Privacy-first personal apps, live and free to use
           </p>

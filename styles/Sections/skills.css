@@ -86,13 +86,13 @@
     transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
     position: relative;
     overflow: hidden;
-    opacity: 0;
-    transform: translateY(30px);
 }
 
-.skill-card-visible {
-    opacity: 1;
-    transform: translateY(0);
+/* Hidden until revealed, only while JS is running (html.js-reveal is set by
+   the pre-paint script), so pre-rendered content shows without JS */
+html.js-reveal .skill-card:not(.skill-card-visible) {
+    opacity: 0;
+    transform: translateY(30px);
 }
 
 .skill-card::before {
@@ -192,7 +192,7 @@
 }
 
 .skill-card:nth-child(2) .skill-icon {
-    background: #FF9900;
+    background: var(--color-orange);
 }
 
 .skill-card:nth-child(3) .skill-icon {
@@ -238,6 +238,7 @@
     color: var(--primary-color);
     line-height: 1;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .skill-card:nth-child(2) .skill-metric {
@@ -249,6 +250,10 @@
 }
 
 .skill-metric-label {
+    /* Labels run to a short phrase; let them wrap beside the number */
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: break-word;
     font-size: 0.85rem;
     color: var(--text-muted);
     font-weight: 500;
