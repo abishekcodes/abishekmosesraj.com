@@ -19,6 +19,7 @@ const Apps = dynamic(() => import('@/components/Sections/Apps'));
 const AppsPreview = dynamic(() => import('@/components/Sections/AppsPreview'));
 const About = dynamic(() => import('@/components/Sections/About'));
 const Articles = dynamic(() => import('@/components/Sections/Articles'));
+const LinkedInPosts = dynamic(() => import('@/components/Sections/LinkedInPosts'));
 const Poetry = dynamic(() => import('@/components/Sections/Poetry'));
 
 const AppContent = () => {
@@ -27,8 +28,8 @@ const AppContent = () => {
   const modeSwitchClass = hasSwitched ? 'mode-switch' : '';
 
   // Every section in page order, including ones without a nav item
-  // ("articles"): the nav shows no highlight while those are on screen.
-  const professionalSections = ['home', 'skills', 'experience', 'projects', 'apps', 'articles', 'about', 'contact'];
+  // ("articles", "posts"): the nav shows no highlight while those are on screen.
+  const professionalSections = ['home', 'skills', 'experience', 'projects', 'apps', 'articles', 'posts', 'about', 'contact'];
   const personalSections = ['home', 'poetry', 'contact'];
   const appsDomainSections = ['apps', 'about', 'contact'];
 
@@ -58,6 +59,7 @@ const AppContent = () => {
             <Projects />
             <AppsPreview />
             <Articles />
+            <LinkedInPosts />
             <About />
           </div>
         ) : (

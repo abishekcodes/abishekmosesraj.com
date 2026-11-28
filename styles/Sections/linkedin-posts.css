@@ -1,0 +1,241 @@
+/* ============================================================================ */
+/* LINKEDIN POSTS SECTION */
+/* ============================================================================ */
+
+.posts {
+    padding: 6rem 2rem;
+    background: var(--bg-dark);
+    position: relative;
+}
+
+.posts-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.posts-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.posts-eyebrow {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+}
+
+.posts-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.25rem;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
+.posts-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.4;
+}
+
+/* Flex rather than grid so a part-filled last row stays centered */
+.posts-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+.post-card {
+    flex: 0 1 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    padding: 1.75rem;
+    background: rgba(var(--ink-rgb), 0.02);
+    border: 1px solid rgba(var(--ink-rgb), 0.08);
+    border-radius: 20px;
+    transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s ease;
+}
+
+.post-card:hover {
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+/* Hidden until revealed, only while JS is running, so pre-rendered
+   content shows without JS (same pattern as the articles cards) */
+html.js-reveal .post-card:not(.post-card-visible) {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.post-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.post-linkedin-icon {
+    color: #0A66C2;
+}
+
+.post-image-frame {
+    display: block;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(var(--ink-rgb), 0.06);
+    cursor: zoom-in;
+}
+
+.post-image-frame:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+.post-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
+.post-text {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 0.975rem;
+    line-height: 1.65;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.post-text-collapsed {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 8;
+    line-clamp: 8;
+    overflow: hidden;
+}
+
+.post-inline-link {
+    color: var(--primary-color);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.post-inline-link:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.post-toggle {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.post-toggle svg {
+    transition: transform 0.2s ease;
+}
+
+.post-toggle-icon-open {
+    transform: rotate(180deg);
+}
+
+.post-toggle:focus-visible,
+.post-link:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.post-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(var(--ink-rgb), 0.06);
+}
+
+.post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.post-tag {
+    padding: 0.2rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: rgba(var(--ink-rgb), 0.05);
+    border-radius: 999px;
+}
+
+.post-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.post-link:hover {
+    color: var(--primary-color);
+}
+
+.posts-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
+}
+
+@media (max-width: 768px) {
+    .posts {
+        padding: 4rem 1rem;
+    }
+
+    .posts-subtitle {
+        font-size: 1.05rem;
+    }
+
+    .post-card {
+        flex-basis: 100%;
+        padding: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .post-card,
+    .post-toggle svg {
+        transition: none;
+    }
+}

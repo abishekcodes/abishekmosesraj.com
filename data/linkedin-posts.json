@@ -1,0 +1,61 @@
+[
+  {
+    "id": "ssg-ssr-csr-coffee",
+    "date": "2026-11-24",
+    "url": "https://www.linkedin.com/posts/abishekmosesraj_webdevelopment-javascript-seo-activity-7530861397627453440-wz7p",
+    "text": "Stop memorising SSG, SSR and CSR.\nThink about how you get your 4 pm coffee instead.\n\nI’ve spent a lot of time on the backend, and frontend is a different ball game. These are the three main ways to render a page, and when I built a small expense tracker I had to choose one for every screen. Here’s how I thought about them.\n\nPicture your office campus. There are three ways to get a cup of coffee.\n\n🍵 The tea stall at the gate is like SSG.\nThey brew one big batch every morning and pour your cup in a second. It’s the same tea for everyone. If you want something different, you wait for tomorrow’s batch.\nOn the web the page is built once at build time and served as is. You pay the cost only once, not on every visit. In my app I used this for the privacy policy, terms, and offline page.\n\n☕ Starbucks in the food court is like SSR.\nA barista makes your cup right then and puts your name on it. But you pay for every single cup. Ten people means ten drinks made from scratch.\nOn the web the server builds the page fresh for every request. I used this for the home page because it needs to know who you are. If you’re already signed in, it can send you straight to your screen instead of flashing the sign-in page first.\n\n⚙️ The coffee machine on your floor is like CSR.\nYou press a button, wait a few seconds, and it brews right in front of you. There’s no barista.\nOn the web the server sends a light shell and your browser fills in the data. This is what I used for the dashboard: personal numbers that change with every expense and come from your own Google Sheet.\n\nOne thing people often forget is how new visitors find you.\n\nThe tea stall and Starbucks sit on the main walkway. Anyone walking past can already see a full cup. With SSG and SSR, the HTML arrives with the content already in it.\nThe coffee machine on your floor is different. Every visitor has to brew their own cup. Google will do it because it runs JavaScript, but it puts that work in a queue, and many bots and link previews simply don’t bother. If a page needs to be discovered, don’t make the crawlers brew it themselves. A private dashboard behind a login, on the other hand, doesn’t need Google at all.\n\nThe question that helped me most was simple: who is this page for, and how often does it change?\n\n→ Same for everyone and rarely changes? The tea stall.\n→ Depends on who’s asking, or needs to rank in search? Starbucks. Accept the per-cup cost.\n→ Personal, always changing, behind a login? The machine on your floor.\n\nMost real apps end up using all three. Mine does.\n\nI built ExpenseKeeper, a free expense tracker, while figuring this out. It keeps everything in your own Google Sheet, with no separate database. You can [try ExpenseKeeper here](https://expensekeeper.app.abishekmosesraj.com/).\n\nSo… which cup is your page? 👇",
+    "tags": [
+      "Web Development",
+      "JavaScript",
+      "SEO",
+      "Frontend"
+    ],
+    "image": {
+      "src": "/posts/ssg-ssr-csr-coffee.jpg",
+      "alt": "Illustration titled “Which cup is your page?” comparing SSG to a tea stall that brews one batch for everyone, SSR to a premium café that makes each cup to order, and CSR to an office coffee machine where your browser brews it.",
+      "width": 1080,
+      "height": 1350
+    }
+  },
+  {
+    "id": "refactoring-new-year",
+    "date": "2026-01-01",
+    "url": "https://www.linkedin.com/posts/abishekmosesraj_python-softwareengineering-cleancode-activity-7412240784592367617-nVtK",
+    "text": "There’s something fitting about refactoring at the start of a new year. Both involve looking at what we’ve built, acknowledging it got us here, and asking: could this be better?\n\nWe hesitate to refactor. The code works, after all. Why risk it? But here’s what I’ve learned: refactoring isn’t about admitting failure, it’s about growth. You understand the domain better now. You’ve seen where the bugs hide. You know what slows you down.\n\nSo here are the benefits of deleting code and rewriting it\n- Readable code = fewer late night debugging sessions\n- Clean functions are faster to modify and test\n- Having a readable codebase means you get to ship features faster\n- Your team actually wants to work in the codebase\n\nSafe refactoring in Python\n1. Write tests first (pytest is your friend)\n2. Small changes, frequent commits\n3. Type hints make intentions crystal clear\n4. Use tools like ruff or black\n5. Feature flags for critical production code\n\nThis year, treat your codebase like you treat yourself: room to grow, permission to improve, and no shame in making things better.\n\nThat messy function that’s been bothering you? Pick it this week. Write some tests. Make it readable. You might be surprised how good it feels to start fresh.\n\nWish you all a happy debugging-free 2026.",
+    "tags": [
+      "Python",
+      "Software Engineering",
+      "Clean Code",
+      "New Year New Code",
+      "Refactoring"
+    ],
+    "image": {
+      "src": "/posts/refactoring-new-year.jpg",
+      "alt": "Graphic titled “Could this be better?” showing one tangled do_everything() function refactored into small readable functions with passing pytest tests, above five steps: tests first, small commits, type hints, ruff or black, and feature flags.",
+      "width": 1080,
+      "height": 1350
+    }
+  },
+  {
+    "id": "pani-puri-load-balancing",
+    "date": "2024-12-04",
+    "url": "https://www.linkedin.com/posts/abishekmosesraj_techmadesimple-webdevelopment-systemdesign-activity-7270097114511089664-ODzD",
+    "text": "🔥 Ever wondered how websites handle millions of users? Let me explain through a story about Pani Puri!\n\nYesterday, I was standing at my local pani puri stall, and I witnessed a masterclass in handling multiple customers - just like how servers handle web traffic! 🤯\n\nHere's how the vendor managed his \"traffic\"\n\n1️⃣ The Basic Rotation (Round Robin):\nThe vendor served one puri to each person in a circle. Simple but effective - just like how websites distribute user requests across servers!\n\n2️⃣ The VIP Treatment (Weighted Round Robin):\nA food critic arrived! The vendor gave him two puris each round instead of one. Just like powerful servers handling more requests! 💡\n\n3️⃣ The Empty Plate Strategy (Least Connection):\nNoticed someone's plate getting empty? They got served first! In tech, we send new users to the least busy servers.\n\n4️⃣ The Spice Memory (Session Affinity):\nThe vendor remembered everyone's spice preference - extra spicy, medium, mild. Just like how websites remember your login session by sending you to the same server! 🌶️\n\n5️⃣ The Speed Master (Least Response Time):\nSome customers ate faster than others. The vendor quickly served them more, keeping the flow smooth. Like how load balancers pick the fastest-responding servers!\n\n6️⃣ The Local Focus (Geolocation-based):\nWhen crowds gathered from different streets, he had his helpers set up stalls nearby. Just like how websites serve you from the closest data center! 🏃‍♂️\n\n7️⃣ The Backup Plan (Failover):\nWhen one helper got tired, another smoothly took over. In tech, if one server fails, traffic automatically routes to healthy ones!\n\n8️⃣ The Resource Check (Resource-Based):\nSome helpers were better at filling puris, others at serving. The vendor assigned tasks based on their strengths - just like distributing load based on server capabilities! 💪\n\n9️⃣ The Dynamic Shift (Dynamic Load Balancing):\nDuring peak hour, the vendor adjusted his serving strategy based on the crowd. Similarly, modern systems automatically adjust to traffic patterns!\n\n🤔 Why does this matter?\n\nWithout smart load balancing:\n- Websites would crash during high traffic\n- Users would face frustrating delays\n- Some servers would burn out while others sit idle\n- Your favorite apps wouldn't work during peak times!\n\n💡 The Big Lesson:\nWhether you're serving pani puri or millions of web users, success lies in smart distribution. It's not about working harder - it's about working smarter!\n\nNext time you're enjoying street food, remember - you're watching sophisticated tech concepts in action! 😋\n\nWhat's your favorite real-world example that explains a complex tech concept? Share in the comments below! 👇",
+    "tags": [
+      "Tech Made Simple",
+      "Web Development",
+      "System Design",
+      "Load Balancing",
+      "Engineering",
+      "Cloud Computing",
+      "Technology Explained"
+    ],
+    "image": {
+      "src": "/posts/pani-puri-load-balancing.jpg",
+      "alt": "Illustration titled “How websites handle millions of users: the pani puri vendor’s secret”, with nine panels showing a street vendor using round robin, weighted round robin, least connection, session affinity, least response time, geolocation, failover, resource-based and dynamic load balancing.",
+      "width": 1080,
+      "height": 1350,
+      "fullSrc": "/posts/pani-puri-load-balancing-full.jpg"
+    }
+  }
+]

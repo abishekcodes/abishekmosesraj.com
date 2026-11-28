@@ -87,6 +87,28 @@ export interface Article {
   tags: string[];
 }
 
+// LinkedIn posts (data/linkedin-posts.json)
+export interface LinkedInPost {
+  /** Unique slug, e.g. "2026-11-20-kafka-consumer-lag" */
+  id: string;
+  /** ISO date, YYYY-MM-DD */
+  date: string;
+  /** Link to the post on LinkedIn */
+  url: string;
+  /** Post body as plain text; line breaks are kept */
+  text: string;
+  tags?: string[];
+  /** Optional image, served from public/ (e.g. "/posts/my-image.jpg") */
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    /** Larger original opened on click; defaults to src */
+    fullSrc?: string;
+  };
+}
+
 // Page Mode
 export type PageMode = 'professional' | 'personal';
 
